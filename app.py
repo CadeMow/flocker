@@ -15,7 +15,7 @@ from TranscribePlate import read_plate
 app = Flask(__name__)
 s3 = boto3.client("s3", region_name="us-east-1",
                   config=Config(signature_version="s3v4"))
-S3_BUCKET = "flocker-images"
+S3_BUCKET = "XXXXX"
 
 
 COOLDOWN_SECONDS = 30
@@ -24,9 +24,9 @@ last_saved_at = 0.0
 
 def get_db():
     return pymysql.connect(
-        host="172.31.24.234",
+        host="172.31.24.XXX",
         user="flocker_user",
-        password="ChangeThisPassword",
+        password="XXXXXXXXXX",
         database="flocker",
         cursorclass=pymysql.cursors.DictCursor,
         port=3306,

@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+Captures/
+Plates/
+app.log
+nohup.out

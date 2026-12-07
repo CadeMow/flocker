@@ -18,7 +18,7 @@ from TranscribePlate import read_plate
 
 
 
-FLOCKER_URL = "http://54.89.0.199:5000/api/capture"
+FLOCKER_URL = "http://xxxxxx"
 
 def open_camera(index):
     # AVFoundation is the native macOS backend; fall back to the default elsewhere.

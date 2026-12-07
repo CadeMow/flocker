@@ -1,6 +1,7 @@
 import os
 import boto3
 import pymysql
+import time
 from flask import (Flask, request, render_template_string,
                    session, redirect, url_for)
 from datetime import datetime
@@ -14,14 +15,18 @@ from TranscribePlate import read_plate
 app = Flask(__name__)
 s3 = boto3.client("s3", region_name="us-east-1",
                   config=Config(signature_version="s3v4"))
-S3_BUCKET = "flocker-images"
+S3_BUCKET = "XXXXX"
+
+
+COOLDOWN_SECONDS = 30
+last_saved_at = 0.0
 
 
 def get_db():
     return pymysql.connect(
-        host="172.31.24.234",
+        host="172.31.24.XXX",
         user="flocker_user",
-        password="ChangeThisPassword",
+        password="XXXXXXXXXX",
         database="flocker",
         cursorclass=pymysql.cursors.DictCursor,
         port=3306,
@@ -90,6 +95,10 @@ def search():
 
 @app.post("/api/capture")
 def capture():
+    global last_saved_at
+    if time.time() - last_saved_at < COOLDOWN_SECONDS:
+        return {"status": "skipped_cooldown"}, 200
+
     file = request.files.get("image")
     if file is None:
         return {"error": "no image sent"}, 400
@@ -115,6 +124,7 @@ def capture():
     if event_id is None:
         return {"status": "unknown_plate", "plate": plate}, 200
 
+    last_saved_at = time.time()
     return {"status": "recorded", "event_id": event_id, "plate": plate,
             "confidence": round(read_conf, 2)}, 201
 

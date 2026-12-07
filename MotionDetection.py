@@ -83,7 +83,7 @@ def show_window(frame, motion, motion_boxes):
 
 def main():
   
-    cap = open_camera(0)
+    cap = open_camera(1)
     if cap is None:
         print(f"Could not open camera")
         sys.exit(1)
@@ -135,27 +135,28 @@ def main():
                 send_photo(photo_path)
                 last_capture = now
 
+            # FOR LOCAL TESTING ONLY
                 # Look for a license plate in the photo and save the cropped plate
-                plate, confidence = detect_plate(new_frame)
-                if plate is None:
-                    print("  No plate found.")
-                else:
-                    os.makedirs("Plates", exist_ok=True)
-                    plate_path = os.path.join("Plates", "plate_" + os.path.basename(photo_path))
-                    cv2.imwrite(plate_path, plate)
-                    print(f"  Plate found ({confidence:.0%} confident). Saved {plate_path}")
+            #     plate, confidence = detect_plate(new_frame)
+            #     if plate is None:
+            #         print("  No plate found.")
+            #     else:
+            #         os.makedirs("Plates", exist_ok=True)
+            #         plate_path = os.path.join("Plates", "plate_" + os.path.basename(photo_path))
+            #         cv2.imwrite(plate_path, plate)
+            #         print(f"  Plate found ({confidence:.0%} confident). Saved {plate_path}")
 
-                    # Read the text on the cropped plate
-                    text, text_confidence = read_plate(plate)
-                    if text is None:
-                        print(f"  Could not read the plate confidently ({text_confidence:.0%}).")
-                    else:
-                        print(f"  Plate reads: {text} ({text_confidence:.0%} confident)")
+            #         # Read the text on the cropped plate
+            #         text, text_confidence = read_plate(plate)
+            #         if text is None:
+            #             print(f"  Could not read the plate confidently ({text_confidence:.0%}).")
+            #         else:
+            #             print(f"  Plate reads: {text} ({text_confidence:.0%} confident)")
 
-            cv2.accumulateWeighted(gray, background, 0.05)
+            # cv2.accumulateWeighted(gray, background, 0.05)
 
-            if show_preview:
-                show_window(frame, motion, motion_boxes)
+            # if show_preview:
+            #     show_window(frame, motion, motion_boxes)
 
         
 
